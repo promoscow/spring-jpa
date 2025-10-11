@@ -1,19 +1,8 @@
 package ru.xpendence.jpa.domain
 
-import jakarta.persistence.CascadeType
-import jakarta.persistence.Column
-import jakarta.persistence.Entity
-import jakarta.persistence.FetchType
-import jakarta.persistence.GeneratedValue
-import jakarta.persistence.GenerationType
-import jakarta.persistence.Id
-import jakarta.persistence.JoinColumn
-import jakarta.persistence.ManyToOne
-import jakarta.persistence.OneToMany
-import jakarta.persistence.Table
-import jakarta.persistence.Version
+import jakarta.persistence.*
 import java.math.BigDecimal
-import java.util.UUID
+import java.util.*
 
 @Entity
 @Table(name = "dishes")
@@ -40,14 +29,4 @@ class Dish(
 
     @OneToMany(mappedBy = "dish", fetch = FetchType.LAZY, cascade = [CascadeType.ALL], orphanRemoval = true)
     val orders: List<Order> = listOf()
-) {
-
-    companion object {
-
-        fun enrichForUpdate(forUpdate: Dish, stored: Dish) {
-            stored.name = forUpdate.name
-            stored.price = forUpdate.price
-            stored.active = forUpdate.active
-        }
-    }
-}
+)
